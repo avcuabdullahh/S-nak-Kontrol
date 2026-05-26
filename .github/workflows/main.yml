@@ -1,0 +1,28 @@
+name: Build Siginak APK
+
+on:
+  workflow_dispatch: # Derlemeyi sadece biz butona basınca başlatır
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodlari Al
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Flet ile APK Derleme
+        uses: flet-dev/action-build@v1
+        with:
+          platform: apk
+          project-dir: .
+
+      - name: APK Dosyasini İndirmeye Hazirla
+        uses: actions/upload-artifact@v4
+        with:
+          name: siginak-kontrol-apk
+          path: build/apk/app-release.apk
